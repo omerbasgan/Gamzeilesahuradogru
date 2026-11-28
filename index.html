@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gamze 💎</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<script>
+
+/* =================================
+   FOTOĞRAF VE SES AYARLARI
+================================= */
+
+const finalPhoto = 'BURAYA_FOTOGRAF_LINKI';
+
+const correctMusic = 'BURAYA_DOGRU_CEVAP_MP3_LINKI';
+
+const wrongMusic = '';
+
+const finalMusic = 'BURAYA_FINAL_MP3_LINKI';
+
+/* Otomatik soru geçişi: 5 saniye */
+
+const WAIT = 5000;
+
+</script>
+
+<style>
+
+*{
+ box-sizing:border-box;
+ -webkit-tap-highlight-color:transparent;
+}
+
+:root{
+ --gold:#efd2a3;
+ --pink:#f0b6e5;
+ --blue:#b6ebff;
+}
+
+body{
+ margin:0;
+ min-height:100dvh;
+ display:grid;
+ place-items:center;
+ padding:20px 14px;
+ font-family:Montserrat,Arial,sans-serif;
+ color:white;
+ background:
+ radial-gradient(ellipse at top,#51305c,transparent 65%),
+ linear-gradient(145deg,#180e25,#08060e);
+}
+
+main{
+ width:100%;
+ max-width:650px;
+ position:relative;
+ z-index:2;
+}
+
+.wallet{
+ text-align:center;
+ margin-bottom:18px;
+}
+
+.balance{
+ font-size:48px;
+ font-weight:900;
+ color:var(--blue);
+ text-shadow:0 0 25px #b6ebff44;
+}
+
+.character{
+ text-align:center;
+ margin-bottom:12px;
+}
+
+.avatar{
+ width:110px;
+ height:110px;
+ display:grid;
+ place-items:center;
+ margin:auto;
+ border:2px solid var(--gold);
+ border-radius:50%;
+ background:linear-gradient(145deg,#624273,#30213e);
+ font-size:72px;
+ box-shadow:0 0 30px #efd2a322;
+}
+
+.character.rage .avatar{
+ background:#722638;
+ border-color:#ff747d;
+ box-shadow:0 0 30px #ff334433;
+}
+
+.speech{
+ min-height:100px;
+ display:grid;
+ place-items:center;
+ padding:14px 8px;
+ color:var(--pink);
+ font-size:15px;
+ font-weight:800;
+ line-height:1.65;
+}
+
+.character.rage .speech{
+ color:#ff9999;
+}
+
+.panel{
+ padding:24px;
+ border:1px solid #efd2a344;
+ border-radius:26px;
+ background:linear-gradient(145deg,#352443,#1a1325);
+ box-shadow:0 20px 60px #0008;
+}
+
+h2{
+ margin:0 0 24px;
+ font-size:clamp(18px,4vw,25px);
+ text-align:center;
+ line-height:1.6;
+}
+
+.answers{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+
+button{
+ font:inherit;
+ color:white;
+ cursor:pointer;
+}
+
+.answer{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ min-height:70px;
+ text-align:left;
+ padding:13px;
+ border:1px solid #e6c5ff35;
+ border-radius:16px;
+ background:linear-gradient(135deg,#493657,#2a2037);
+ font-size:13px;
+ font-weight:700;
+ overflow-wrap:anywhere;
+}
+
+.letter{
+ width:34px;
+ height:34px;
+ flex-shrink:0;
+ display:grid;
+ place-items:center;
+ border:1px solid #efd2a344;
+ border-radius:10px;
+ background:#efd2a30c;
+ color:var(--gold);
+ font-weight:900;
+}
+
+.answer:hover:not(:disabled){
+ border-color:var(--gold);
+ background:#584067;
+}
+
+.answer.correct{
+ background:#21513d;
+ border-color:#9df5be;
+}
+
+.answer.wrong{
+ background:#652638;
+ border-color:#ff7d92;
+}
+
+.track{
+ height:4px;
+ margin-top:18px;
+ background:#ffffff13;
+ border-radius:10px;
+ overflow:hidden;
+}
+
+.fill{
+ height:100%;
+ width:0;
+ background:linear-gradient(90deg,#c18ce5,#efd2a3,#b6ebff);
+}
+
+.joker{
+ display:block;
+ margin:20px auto 0;
+ padding:14px 25px;
+ border-radius:30px;
+ border:1px solid #efd2a366;
+ background:linear-gradient(120deg,#583c50,#35243f);
+ color:var(--gold);
+ font-size:13px;
+ font-weight:800;
+}
+
+.joker:disabled{
+ opacity:.35;
+}
+
+.settings{
+ display:flex;
+ justify-content:center;
+ gap:12px;
+ margin-top:18px;
+}
+
+.settings button{
+ width:42px;
+ height:42px;
+ border-radius:50%;
+ border:1px solid #ffffff20;
+ background:#ffffff08;
+ font-size:18px;
+}
+
+.crystal{
+ position:fixed;
+ top:-45px;
+ pointer-events:none;
+ z-index:1;
+ opacity:.35;
+ animation:fall linear forwards;
+}
+
+@keyframes fall{
+ to{transform:translateY(110vh)}
+}
+
+dialog{
+ width:min(92%,410px);
+ padding:28px;
+ border:1px solid #efd2a366;
+ border-radius:28px;
+ color:white;
+ text-align:center;
+ background:linear-gradient(145deg,#3c294a,#191020);
+}
+
+dialog::backdrop{
+ background:#08050de8;
+}
+
+.phone{
+ width:105px;
+ height:105px;
+ display:grid;
+ place-items:center;
+ margin:auto;
+ border:2px solid var(--gold);
+ border-radius:50%;
+ background:#ffffff08;
+ font-size:60px;
+}
+
+#callStatus{
+ font-size:12px;
+ color:#98eac0;
+}
+
+#callText{
+ font-size:14px;
+ line-height:1.8;
+ color:var(--pink);
+ font-weight:600;
+}
+
+.close,.restart{
+ padding:15px 24px;
+ border:0;
+ border-radius:15px;
+ background:var(--gold);
+ color:#281b35;
+ font-weight:900;
+}
+
+.close{
+ width:100%;
+ background:#a63250;
+ color:white;
+}
+
+#final{
+ text-align:center;
+}
+
+#finalImage{
+ display:block;
+ width:100%;
+ max-width:450px;
+ height:auto;
+ margin:0 auto 20px;
+ border-radius:22px;
+ border:2px solid var(--gold);
+ box-shadow:0 0 30px #efd2a333;
+}
+
+#finalScore{
+ font-size:38px;
+ font-weight:900;
+ color:var(--gold);
+ margin:15px 0;
+}
+
+#result{
+ color:var(--pink);
+ font-weight:800;
+ line-height:1.8;
+}
+
+[hidden]{
+ display:none!important;
+}
+
+@media(max-width:420px){
+ .panel{padding:17px}
+ .answer{padding:10px;gap:8px}
+ .letter{width:28px;height:28px}
+ .avatar{width:90px;height:90px;font-size:58px}
+ .balance{font-size:40px}
+}
+
+@media(orientation:landscape) and (min-width:750px){
+ main{max-width:780px}
+ .avatar{width:85px;height:85px;font-size:55px}
+ .speech{min-height:60px}
+ .wallet{margin-bottom:10px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *{animation:none!important;transition:none!important}
+ .crystal{display:none}
+}
+
+</style>
+</head>
+
+<body>
+
+<main>
+
+<div class="wallet">
+ <div class="balance" id="balance">💎 0</div>
+</div>
+
+<div class="character" id="character">
+
+ <div class="avatar" id="face">👩🏻</div>
+
+ <div class="speech" id="speech" aria-live="polite">
+  Gamze Hanım, ne kadar kristalleriniz var?
+ </div>
+
+</div>
+
+<section class="panel" id="game">
+
+ <h2 id="question"></h2>
+
+ <div class="answers" id="answers"></div>
+
+ <div class="track">
+  <div class="fill" id="progress"></div>
+ </div>
+
+ <button class="joker" id="joker">
+  📞 Omerbasgana Sor
+ </button>
+
+</section>
+
+<!-- FİNAL EKRANI -->
+
+<section class="panel" id="final" hidden>
+
+ <img id="finalImage" alt="Yarışma final fotoğrafı" hidden>
+
+ <div style="font-size:65px">👑</div>
+
+ <div id="finalScore"></div>
+
+ <p id="result"></p>
+
+ <button class="restart" onclick="location.reload()">
+  Tekrar oyna
+ </button>
+
+</section>
+
+<div class="settings">
+
+ <button id="motion" aria-label="Kristal yağmuru" aria-pressed="false">
+  💎
+ </button>
+
+ <button id="sound" aria-label="Ses" aria-pressed="true">
+  🔊
+ </button>
+
+</div>
+
+</main>
+
+<!-- TELEFON JOKERİ -->
+
+<dialog id="call">
+
+ <div class="phone" id="phone">📞</div>
+
+ <h3>Omerbasgan</h3>
+
+ <p id="callStatus">Aranıyor...</p>
+
+ <p id="callText"></p>
+
+ <button class="close" id="closeCall">
+  🔴 Telefonu kapat
+ </button>
+
+</dialog>
+
+<script>
+
+/* SORULAR */
+
+const questions=[
+
+[
+ 'Arka tarafı gıcırdayan Domalan ilçesinde yaşayan, götü pişmaniye gibi olmuş kişi kimdir?',
+ ['Amca','Chris','Memed','Belçikalı İlhan'],
+ 0
+],
+
+[
+ 'Slime yayınında köpük markası nedir?',
+ ['Hacının köpüğü','Arko','Blade','Sabun'],
+ 0
+],
+
+[
+ 'Arka koltukta kitap okuyan aynı zamanda kuryelik yapan kimdir?',
+ ['Mehmet','Amca','Ömer','Karwell'],
+ 0
+],
+
+[
+ '1200 euro ile BMW i7 kiralayacağını düşünen armut kimdir?',
+ ['İlhan','Karwell','Amca','Necati'],
+ 0
+],
+
+[
+ 'Slime yayınında koku gitsin diye sıkılan eşyanın ismi nedir?',
+ ['Kabe kokusu','Hacı misi','Kolonya','Gül suyu'],
+ 3
+],
+
+[
+ 'Yayındaki en zeki insan kimdir?',
+ ['Necati','Karwell','Gamze','Ömer'],
+ 3
+],
+
+[
+ 'Küfürleriyle insanlara yol gösteren bilge kişi kimdir?',
+ ['Ömer','Gamze','İlhan','Mehmet'],
+ 1
+],
+
+[
+ 'Gamze nasıl teşekkür eder?',
+ ['Allah razı olsun','Teşekkür ederim','Tenkyuş','Sağol'],
+ 2
+],
+
+[
+ 'Sürekli mutabık olacağız diyen lavuk kimdir?',
+ ['İlhan','Karwell','Chris','Ömer'],
+ 0
+],
+
+[
+ 'Urfalı sikko İngilizcesi olan vatandaş kimdir?',
+ ['Ömer','İlhan','Amca','Chris'],
+ 3
+],
+
+[
+ 'x + 1/x = 3 ise x⁴ + 1/x⁴ kaçtır?',
+ ['49','81','47','45'],
+ 2
+]
+
+];
+
+/* DOĞRU CEVAP TEPKİLERİ */
+
+const reactions=[
+
+ 'Gamze Hanım, ne kadar kristalleriniz var?',
+
+ 'LAN GAMZE! BAKIYORUM SİNİRLENİYORSUN! Daha yeni başladık kız!',
+
+ 'İlhan duymasın! Kristallerle BMW i7 kiralamaya kalkar!',
+
+ 'Gamze kız, yarışmaya mı geldin, kristal madeni açmaya mı?',
+
+ 'ÖMERRRR! Gamze yine bildi! Bunun sorulara erişimi mi var lan?',
+
+ 'HACININ KÖPÜĞÜNÜ GETİRİN! ORTAM İYİCE KÖPÜRDÜ!',
+
+ 'Gamze Hanım, kristalleri Euroya çeviriyoruz. İlhan sizinle görüşmek istiyor!',
+
+ 'LAN GAMZE! Amca bile arka koltuktan kalkıp seni alkışladı!',
+
+ 'Chris bile İngilizce tebrik etti: TENKYUŞ VERİ MAÇ!',
+
+ 'Gamze Hanım, kristal konusunda mutabıkız ama BMW konusunda değiliz!',
+
+ 'LAN GAMZE! Hesap makinesini bırak! Görüyorum seni kız!',
+
+ 'GAMZE HANIM KUYUMCU AÇABİLİRSİNİZ! VERGİ LEVHANIZ HAYIRLI OLSUN!'
+
+];
+
+/* YANLIŞ CEVAP TEPKİLERİ */
+
+const wrongReactions=[
+
+ 'LAN GAMZE! O şıkkı İlhan mı önerdi?',
+
+ 'AHAHAHA! Kristal kasasından cırcır böceği sesi geliyor!',
+
+ 'Gamze Hanım, bu cevapla mutabık olmamız mümkün değil!',
+
+ 'Chris bile bunu İngilizce anlatırdı!',
+
+ 'Hacının köpüğüyle cevabı silip baştan mı yazsak?',
+
+ 'Amca arka koltukta kitabı kapattı. O da şaşkın!',
+
+ 'Gamze Hanım, BMW i7 hayalleriniz Fiat Doblo oldu!',
+
+ 'ÖMERRRR! Telefonu aç! Gamze yine kafasına göre şık işaretliyor!',
+
+ 'TENKYUŞ GAMZE! Kristaller şimdilik kasada kaldı!',
+
+ 'Gamze Hanım, kristal ekonominiz Merkez Bankasının gündemine girdi!',
+
+ 'LAN GAMZE! Kristalleri sayarken matematiği mi unuttun kız?'
+
+];
+
+const faces=[
+ '👩🏻','😏','🙄','😒','😤',
+ '😠','😡','🤬','👹','🤬','😱','😂'
+];
+
+const $=id=>document.getElementById(id);
+
+let index=0;
+let score=0;
+let right=0;
+let locked=false;
+let used=false;
+let sound=true;
+let motion=false;
+let audio=null;
+let rain=null;
+let ctx=null;
+let callTimer=null;
+let ringTimers=[];
+let lastWrong=-1;
+let finished=false;
+
+/* BAĞLANTI KONTROLÜ */
+
+function validLink(src){
+
+ return typeof src==='string'
+ && src.trim()!==''
+ && !src.startsWith('BURAYA_');
+
+}
+
+/* KRİSTAL YAĞMURU */
+
+function crystal(){
+
+ if(!motion)return;
+
+ if(window.matchMedia(
+ '(prefers-reduced-motion: reduce)'
+ ).matches)return;
+
+ const e=document.createElement('span');
+
+ e.className='crystal';
+ e.textContent='💎';
+
+ e.style.left=Math.random()*100+'vw';
+
+ e.style.fontSize=
+ 12+Math.random()*15+'px';
+
+ e.style.animationDuration=
+ 9+Math.random()*6+'s';
+
+ document.body.append(e);
+
+ e.onanimationend=()=>e.remove();
+
+ setTimeout(()=>e.remove(),16000);
+
+}
+
+$('motion').style.opacity='.45';
+
+$('motion').onclick=()=>{
+
+ motion=!motion;
+
+ $('motion').style.opacity=motion?'1':'.45';
+
+ $('motion').setAttribute('aria-pressed',motion);
+
+ clearInterval(rain);
+
+ if(motion){
+
+ crystal();
+
+ rain=setInterval(crystal,900);
+
+ }else{
+
+ document.querySelectorAll('.crystal')
+ .forEach(e=>e.remove());
+
+ }
+
+};
+
+/* MÜZİK SİSTEMİ */
+
+function stopMusic(){
+
+ if(audio){
+
+ audio.pause();
+
+ audio=null;
+
+ }
+
+}
+
+function play(src){
+
+ if(!sound||!validLink(src))return;
+
+ stopMusic();
+
+ audio=new Audio(src);
+
+ audio.volume=.55;
+
+ audio.play().catch(()=>{});
+
+}
+
+$('sound').onclick=()=>{
+
+ sound=!sound;
+
+ $('sound').textContent=sound?'🔊':'🔇';
+
+ $('sound').setAttribute('aria-pressed',sound);
+
+ if(!sound){
+
+ stopMusic();
+
+ if('speechSynthesis'in window)
+ speechSynthesis.cancel();
+
+ }else if(finished){
+
+ play(finalMusic);
+
+ }
+
+};
+
+/* SORU EKRANI */
+
+function render(){
+
+ locked=false;
+
+ const q=questions[index];
+
+ $('character').classList.remove('rage');
+
+ $('question').textContent=q[0];
+
+ $('progress').style.width=
+ (index/questions.length*100)+'%';
+
+ $('answers').replaceChildren();
+
+ $('joker').disabled=used;
+
+ q[1].forEach((value,j)=>{
+
+ const b=document.createElement('button');
+
+ b.className='answer';
+
+ const letter=document.createElement('span');
+
+ letter.className='letter';
+
+ letter.textContent='ABCD'[j];
+
+ const text=document.createElement('span');
+
+ text.textContent=value;
+
+ b.append(letter,text);
+
+ b.onclick=()=>answer(j);
+
+ $('answers').append(b);
+
+ });
+
+}
+
+/* CEVAP KONTROLÜ */
+
+function answer(j){
+
+ if(locked||$('call').open)return;
+
+ locked=true;
+
+ const q=questions[index];
+
+ $('joker').disabled=true;
+
+ [...$('answers').children].forEach((b,k)=>{
+
+ b.disabled=true;
+
+ if(k===q[2]){
+
+ b.classList.add('correct');
+
+ }else if(k===j){
+
+ b.classList.add('wrong');
+
+ }
+
+ });
+
+ if(j===q[2]){
+
+ right++;
+
+ const earned=index===10?500:100;
+
+ score+=earned;
+
+ $('balance').textContent='💎 '+score;
+
+ $('face').textContent=faces[right];
+
+ $('speech').textContent=reactions[right];
+
+ $('character').classList.add('rage');
+
+ play(correctMusic);
+
+ }else{
+
+ $('face').textContent='😂';
+
+ let random;
+
+ do{
+
+ random=Math.floor(
+ Math.random()*wrongReactions.length
+ );
+
+ }while(random===lastWrong);
+
+ lastWrong=random;
+
+ $('speech').textContent=wrongReactions[random];
+
+ play(wrongMusic);
+
+ }
+
+ $('progress').style.width=
+ ((index+1)/questions.length*100)+'%';
+
+ setTimeout(()=>{
+
+ stopMusic();
+
+ index++;
+
+ if(index<questions.length){
+
+ render();
+
+ }else{
+
+ finish();
+
+ }
+
+ },WAIT);
+
+}
+
+/* TELEFON ÇALMA SESİ */
+
+function tone(){
+
+ if(!sound)return;
+
+ try{
+
+ ctx=ctx||new(
+ window.AudioContext||
+ window.webkitAudioContext
+ )();
+
+ ctx.resume();
+
+ const o=ctx.createOscillator();
+
+ const g=ctx.createGain();
+
+ o.frequency.value=440;
+
+ g.gain.value=.035;
+
+ o.connect(g);
+
+ g.connect(ctx.destination);
+
+ o.start();
+
+ o.stop(ctx.currentTime+.4);
+
+ }catch(e){}
+
+}
+
+/* TÜRKÇE YAPAY SES */
+
+function speak(text){
+
+ if(!sound)return;
+
+ if(!('speechSynthesis'in window))return;
+
+ speechSynthesis.cancel();
+
+ const u=new SpeechSynthesisUtterance(text);
+
+ u.lang='tr-TR';
+
+ u.rate=.94;
+
+ u.pitch=.85;
+
+ const voices=speechSynthesis.getVoices();
+
+ const voice=voices.find(v=>
+ v.lang.startsWith('tr') &&
+ /male|erkek|ahmet/i.test(v.name)
+ )||voices.find(v=>v.lang.startsWith('tr'));
+
+ if(voice)u.voice=voice;
+
+ speechSynthesis.speak(u);
+
+}
+
+/* OMERBASGAN TELEFON JOKERİ */
+
+$('joker').onclick=()=>{
+
+ if(used||locked)return;
+
+ used=true;
+
+ $('joker').disabled=true;
+
+ $('call').showModal();
+
+ tone();
+
+ ringTimers=[
+ setTimeout(tone,700),
+ setTimeout(tone,1400)
+ ];
+
+ callTimer=setTimeout(()=>{
+
+ const q=questions[index];
+
+ const message=
+
+ 'Alooo! Ne oldu lan Gamzaaaa? '+
+
+ 'Kristallerin mi bitti? '+
+
+ 'Ben burada İlhanla BMW pazarlığı yapıyorum! '+
+
+ 'Sana yardım etmeyeceğim! Ahahahahaha! '+
+
+ 'Şaka şaka kız! '+
+
+ 'Doğru cevap: '+q[1][q[2]]+
+
+ '. Ama kristallerin yüzde ellisini isterim! '+
+
+ 'Mutabık mıyız? Tenkyuş!';
+
+ $('phone').textContent='😎';
+
+ $('callStatus').textContent='🟢 Bağlandı';
+
+ $('callText').textContent=message;
+
+ speak(message);
+
+ },2200);
+
+};
+
+function closePhone(){
+
+ clearTimeout(callTimer);
+
+ ringTimers.forEach(clearTimeout);
+
+ if('speechSynthesis'in window)
+ speechSynthesis.cancel();
+
+ $('call').close();
+
+}
+
+$('closeCall').onclick=closePhone;
+
+$('call').addEventListener('cancel',e=>{
+
+ e.preventDefault();
+
+ closePhone();
+
+});
+
+/* FİNAL EKRANI */
+
+function finish(){
+
+ finished=true;
+
+ $('game').hidden=true;
+
+ $('final').hidden=false;
+
+ $('face').textContent='😂';
+
+ $('character').classList.remove('rage');
+
+ $('speech').textContent=
+
+ 'LAN GAMZE! NE KADAR KRİSTALLERİNİZ VAR?';
+
+ $('finalScore').textContent=score+' 💎';
+
+ /* FİNAL FOTOĞRAFI */
+
+ if(validLink(finalPhoto)){
+
+ const img=$('finalImage');
+
+ img.onerror=()=>img.hidden=true;
+
+ img.onload=()=>img.hidden=false;
+
+ img.src=finalPhoto;
+
+ }
+
+ /* MİZAHİ FİNAL */
+
+ let message='';
+
+ if(score===1500){
+
+ message=
+
+ 'GAMZE HANIM KRİSTAL KRALİÇESİ OLDU! '+
+
+ 'İlhan BMW bayisinde kredi başvurusu yaptı. '+
+
+ 'Chris İngilizce tebrik etti. '+
+
+ 'Amca arka koltukta kutlama yapıyor. '+
+
+ 'Omerbasgan kuyumcuya ortak olmak istiyor. '+
+
+ 'TENKYUŞ!';
+
+ }else if(score>=1100){
+
+ message=
+
+ 'Gamze Hanım kristal zengini oldu! '+
+
+ 'İlhan BMW bayisinin önünde bekliyor. '+
+
+ 'Kristalleri Euroya çevirelim mi? '+
+
+ 'Mutabık mıyız?';
+
+ }else if(score>=600){
+
+ message=
+
+ 'Gamze Hanım kristalleriniz fena değil! '+
+
+ 'BMW i7 olmaz ama Doblo için İlhanla görüşebiliriz! '+
+
+ 'AHAHAHAHA!';
+
+ }else{
+
+ message=
+
+ 'Gamze Hanım kristal kasasını kontrol ettik. '+
+
+ 'İçinden Hacının köpüğü çıktı! '+
+
+ 'Chris bile şaşkınlıktan İngilizceyi unuttu! '+
+
+ 'TENKYUŞ GAMZE!';
+
+ }
+
+ $('result').textContent=message;
+
+ /* FİNAL ŞARKISI */
+
+ play(finalMusic);
+
+ window.scrollTo(0,0);
+
+}
+
+render();
+
+</script>
+
+</body>
+</html>
